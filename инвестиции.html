@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семинар 1 - Временная стоимость денег | Каминский Ярослав ФБ-31</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h2 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+        
+        .student-info {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 18px;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+        
+        /* Main content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        /* Calculator Section */
+        .calculator-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+        
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .formula-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        /* Problems Sidebar */
+        .problems-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        
+        .problem-category {
+            margin-bottom: 25px;
+        }
+        
+        .category-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #764ba2;
+        }
+        
+        .problem-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+        
+        .problem-item:hover {
+            background: #e9ecef;
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .problem-item.simple {
+            border-left-color: #28a745;
+        }
+        
+        .problem-item.compound {
+            border-left-color: #dc3545;
+        }
+        
+        .problem-number {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .problem-text {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .problem-answer {
+            font-size: 14px;
+            color: #28a745;
+            font-weight: 600;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .problem-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge-simple {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-compound {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Solutions */
+        .solutions-panel {
+            margin-top: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .solution-item {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .solution-item.active {
+            display: block;
+        }
+        
+        .solution-header {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .solution-steps {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .solution-steps li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .solution-final {
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Семинар 1: Временная стоимость денег</h1>
+            <h2>Наращение и дисконтирование. Простые и сложные проценты</h2>
+            <div class="student-info">
+                <strong>Ярослав Каминский</strong> | Группа: ФБ-31 | Предмет: Инвестиции
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Calculator Section -->
+            <div class="calculator-section">
+                <h3 class="section-title">🧮 Универсальный калькулятор</h3>
+                
+                <div class="calc-grid">
+                    <div>
+                        <div class="input-group">
+                            <label>Тип расчета:</label>
+                            <select id="calcType">
+                                <option value="fv">Будущая стоимость (FV)</option>
+                                <option value="pv">Приведенная стоимость (PV)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Тип процента:</label>
+                            <select id="interestType">
+                                <option value="simple">Простой процент</option>
+                                <option value="compound">Сложный процент</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="amountLabel">Начальная сумма (PV):</label>
+                            <input type="number" id="amount" step="0.01" value="100">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="input-group">
+                            <label>Ставка (%):</label>
+                            <input type="number" id="rate" step="0.1" value="10">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Время:</label>
+                            <input type="number" id="time" step="0.01" value="1">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Единица времени:</label>
+                            <select id="timeUnit">
+                                <option value="years">Годы</option>
+                                <option value="months">Месяцы</option>
+                                <option value="days">Дни</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group" id="periodsGroup">
+                            <label>Начислений в год:</label>
+                            <select id="periods">
+                                <option value="1">Ежегодно</option>
+                                <option value="4">Ежеквартально</option>
+                                <option value="12">Ежемесячно</option>
+                                <option value="365">Ежедневно</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="calculate()">Рассчитать</button>
+                
+                <div class="result-box">
+                    <div style="text-align: center; color: #666;">Результат расчета:</div>
+                    <div class="result-value" id="result">0.00 ₽</div>
+                    <div class="formula-details" id="formula">
+                        Введите данные для расчета
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Problems Sidebar -->
+            <div class="problems-section">
+                <h3 class="section-title">📋 Задачи семинара</h3>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showCategory('all')">Все</button>
+                    <button class="tab" onclick="showCategory('simple')">Простые %</button>
+                    <button class="tab" onclick="showCategory('compound')">Сложные %</button>
+                </div>
+                
+                <!-- Простые проценты -->
+                <div class="problem-category" id="simple-category">
+                    <div class="category-title">📈 Простые проценты (Задачи 1-12)</div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(1)">
+                        <span class="problem-badge badge-simple">Задача 1</span>
+                        <div class="problem-number">4 месяца под 30%</div>
+                        <div class="problem-text">100 млн руб. на 4 месяца, ставка 30%</div>
+                        <div class="problem-answer" id="answer1">110 млн руб.</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(2)">
+                        <span class="problem-badge badge-simple">Задача 2</span>
+                        <div class="problem-number">3 года под 10%</div>
+                        <div class="problem-text">500 млн руб. на 3 года, ставка 10%</div>
+                        <div class="problem-answer" id="answer2">650 млн руб.</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(3)">
+                        <span class="problem-badge badge-simple">Задача 3</span>
+                        <div class="problem-number">15 марта - 5 июля</div>
+                        <div class="problem-text">20 млн руб. под 15%, точные дни</div>
+                        <div class="problem-answer" id="answer3">20,986 млн руб.</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(4)">
+                        <span class="problem-badge badge-simple">Задача 4</span>
+                        <div class="problem-number">Дисконтирование</div>
+                        <div class="problem-text">FV=5 тыс, 60 дней, 12%, база 360</div>
+                        <div class="problem-answer" id="answer4">4,902 тыс. $</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(5)">
+                        <span class="problem-badge badge-simple">Задача 5</span>
+                        <div class="problem-number">Вклад до востребования</div>
+                        <div class="problem-text">10 000 руб, операции, 2%</div>
+                        <div class="problem-answer" id="answer5">11 058 руб.</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(6)">
+                        <span class="problem-badge badge-simple">Задача 6</span>
+                        <div class="problem-number">3 года под 20%</div>
+                        <div class="problem-text">10 000 руб, простые проценты</div>
+                        <div class="problem-answer" id="answer6">16 000 руб.</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(7)">
+                        <span class="problem-badge badge-simple">Задача 7</span>
+                        <div class="problem-number">Найти ставку</div>
+                        <div class="problem-text">PV=350, FV=500, 5 лет</div>
+                        <div class="problem-answer" id="answer7">8.57%</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(8)">
+                        <span class="problem-badge badge-simple">Задача 8</span>
+                        <div class="problem-number">Доходность</div>
+                        <div class="problem-text">200→250 млн, 80 дней</div>
+                        <div class="problem-answer" id="answer8">112.5%</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(9)">
+                        <span class="problem-badge badge-simple">Задача 9</span>
+                        <div class="problem-number">Рост в 6 раз</div>
+                        <div class="problem-text">Ставка 40%, простые проценты</div>
+                        <div class="problem-answer" id="answer9">12.5 лет</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(10)">
+                        <span class="problem-badge badge-simple">Задача 10</span>
+                        <div class="problem-number">Рост в 1.5 раза</div>
+                        <div class="problem-text">Ставка 15%, простые проценты</div>
+                        <div class="problem-answer" id="answer10">3.33 года</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(11)">
+                        <span class="problem-badge badge-simple">Задача 11</span>
+                        <div class="problem-number">Капитализация</div>
+                        <div class="problem-text">5 000 руб, 2%, разные периоды</div>
+                        <div class="problem-answer" id="answer11">≈5 050 руб</div>
+                    </div>
+                    
+                    <div class="problem-item simple" onclick="loadProblem(12)">
+                        <span class="problem-badge badge-simple">Задача 12</span>
+                        <div class="problem-number">Срочный вклад</div>
+                        <div class="problem-text">20 000 руб, 30 дней, 10%</div>
+                        <div class="problem-answer" id="answer12">20 164 руб</div>
+                    </div>
+                </div>
+                
+                <!-- Сложные проценты -->
+                <div class="problem-category" id="compound-category" style="display: none;">
+                    <div class="category-title">📊 Сложные проценты (Задачи 13-19)</div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(13)">
+                        <span class="problem-badge badge-compound">Задача 13</span>
+                        <div class="problem-number">3 года под 15%</div>
+                        <div class="problem-text">100 млн руб, сложные %</div>
+                        <div class="problem-answer" id="answer13">152.0875 млн</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(14)">
+                        <span class="problem-badge badge-compound">Задача 14</span>
+                        <div class="problem-number">Переменные ставки</div>
+                        <div class="problem-text">200 руб, 3 года, ставки 12%,14%,15%</div>
+                        <div class="problem-answer" id="answer14">293.66 руб</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(15)">
+                        <span class="problem-badge badge-compound">Задача 15</span>
+                        <div class="problem-number">Поквартальное начисление</div>
+                        <div class="problem-text">400 млн, 2 года, 15% ежеквартально</div>
+                        <div class="problem-answer" id="answer15">537.97 млн</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(16)">
+                        <span class="problem-badge badge-compound">Задача 16</span>
+                        <div class="problem-number">Рост в 3 раза</div>
+                        <div class="problem-text">Сложная ставка 10%</div>
+                        <div class="problem-answer" id="answer16">11.53 лет</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(17)">
+                        <span class="problem-badge badge-compound">Задача 17</span>
+                        <div class="problem-number">Рост в 6 раз за 3 года</div>
+                        <div class="problem-text">Найти ставку</div>
+                        <div class="problem-answer" id="answer17">81.7%</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(18)">
+                        <span class="problem-badge badge-compound">Задача 18</span>
+                        <div class="problem-number">Найти ставку</div>
+                        <div class="problem-text">PV=550, FV=800, 5 лет</div>
+                        <div class="problem-answer" id="answer18">7.78%</div>
+                    </div>
+                    
+                    <div class="problem-item compound" onclick="loadProblem(19)">
+                        <span class="problem-badge badge-compound">Задача 19</span>
+                        <div class="problem-number">Переменные ставки</div>
+                        <div class="problem-text">2 года 10% + 3 года 12%</div>
+                        <div class="problem-answer" id="answer19">1.769</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Solutions Panel -->
+        <div class="solutions-panel">
+            <h3 class="section-title">📝 Подробное решение задачи <span id="currentProblem">1</span></h3>
+            
+            <div id="solution1" class="solution-item active">
+                <div class="solution-header">Задача 1. Простой процент за 4 месяца</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 100 млн руб., i = 30% = 0.3, t = 4 месяца</li>
+                    <li>Переводим месяцы в годы: n = 4/12 = 1/3 года</li>
+                    <li>Формула простых процентов: FV = PV × (1 + i × n)</li>
+                    <li>FV = 100 × (1 + 0.3 × 1/3) = 100 × (1 + 0.1) = 110 млн руб.</li>
+                </ul>
+                <div class="solution-final">Ответ: 110 млн рублей</div>
+            </div>
+            
+            <div id="solution2" class="solution-item">
+                <div class="solution-header">Задача 2. Проценты и наращенная сумма</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 500 млн руб., i = 10% = 0.1, n = 3 года</li>
+                    <li>Наращенная сумма: FV = 500 × (1 + 0.1 × 3) = 500 × 1.3 = 650 млн руб.</li>
+                    <li>Величина процентов: I = FV - PV = 650 - 500 = 150 млн руб.</li>
+                </ul>
+                <div class="solution-final">Ответ: Проценты = 150 млн руб., Наращенная сумма = 650 млн руб.</div>
+            </div>
+            
+            <div id="solution3" class="solution-item">
+                <div class="solution-header">Задача 3. Ссуда с точными днями</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 20 млн руб., i = 15% = 0.15</li>
+                    <li>С 15 марта по 5 июля (включительно?):</li>
+                    <li>Март: 31-15+1 = 17 дней</li>
+                    <li>Апрель: 30 дней</li>
+                    <li>Май: 31 день</li>
+                    <li>Июнь: 30 дней</li>
+                    <li>Июль: 5 дней</li>
+                    <li>Всего: 17+30+31+30+5 = 113 дней</li>
+                    <li>n = 113/365 лет</li>
+                    <li>FV = 20 × (1 + 0.15 × 113/365) = 20 × (1 + 0.04644) = 20.9288 млн руб.</li>
+                </ul>
+                <div class="solution-final">Ответ: 20.929 млн рублей (с округлением 20.93 млн)</div>
+            </div>
+            
+            <div id="solution4" class="solution-item">
+                <div class="solution-header">Задача 4. Дисконтирование</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV = 5 тыс.$, i = 12% = 0.12, t = 60 дней, база 360 дней</li>
+                    <li>n = 60/360 = 1/6 года</li>
+                    <li>PV = FV / (1 + i × n) = 5 / (1 + 0.12 × 1/6) = 5 / (1 + 0.02) = 4.902 тыс.$</li>
+                </ul>
+                <div class="solution-final">Ответ: 4.902 тыс. долларов</div>
+            </div>
+            
+            <div id="solution5" class="solution-item">
+                <div class="solution-header">Задача 5. Вклад с операциями</div>
+                <ul class="solution-steps">
+                    <li>Дано: Ставка 2% = 0.02</li>
+                    <li>Периоды:</li>
+                    <li>06.02 - 01.04: 54 дня (10 000 руб)</li>
+                    <li>01.04 - 20.04: 19 дней (9 000 руб)</li>
+                    <li>20.04 - 01.06: 42 дня (11 000 руб)</li>
+                    <li>Проценты = 10000×0.02×54/365 + 9000×0.02×19/365 + 11000×0.02×42/365</li>
+                    <li>= 29.59 + 9.37 + 25.32 = 64.28 руб</li>
+                    <li>Наращенная сумма = 11000 + 64.28 = 11064.28 руб</li>
+                </ul>
+                <div class="solution-final">Ответ: Проценты = 64.28 руб, сумма = 11064.28 руб</div>
+            </div>
+            
+            <div id="solution6" class="solution-item">
+                <div class="solution-header">Задача 6. Процент за 3 года</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 10000 руб, i = 20% = 0.2, n = 3 года</li>
+                    <li>FV = 10000 × (1 + 0.2 × 3) = 10000 × 1.6 = 16000 руб</li>
+                    <li>Проценты = 16000 - 10000 = 6000 руб</li>
+                </ul>
+                <div class="solution-final">Ответ: 6000 рублей</div>
+            </div>
+            
+            <div id="solution7" class="solution-item">
+                <div class="solution-header">Задача 7. Нахождение ставки</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV = 500, PV = 500 - 150 = 350, n = 5 лет</li>
+                    <li>FV = PV × (1 + i × n)</li>
+                    <li>500 = 350 × (1 + i × 5)</li>
+                    <li>1 + 5i = 500/350 = 1.42857</li>
+                    <li>5i = 0.42857</li>
+                    <li>i = 0.085714 = 8.57%</li>
+                </ul>
+                <div class="solution-final">Ответ: 8.57% годовых</div>
+            </div>
+            
+            <div id="solution8" class="solution-item">
+                <div class="solution-header">Задача 8. Доходность операции</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 200, FV = 250, t = 80 дней, база 360</li>
+                    <li>FV = PV × (1 + i × 80/360)</li>
+                    <li>250 = 200 × (1 + i × 80/360)</li>
+                    <li>1 + i × 80/360 = 1.25</li>
+                    <li>i × 80/360 = 0.25</li>
+                    <li>i = 0.25 × 360/80 = 1.125 = 112.5%</li>
+                </ul>
+                <div class="solution-final">Ответ: 112.5% годовых</div>
+            </div>
+            
+            <div id="solution9" class="solution-item">
+                <div class="solution-header">Задача 9. Рост в 6 раз</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV/PV = 6, i = 40% = 0.4</li>
+                    <li>FV = PV × (1 + i × n)</li>
+                    <li>6 = 1 + 0.4 × n</li>
+                    <li>0.4n = 5</li>
+                    <li>n = 12.5 лет</li>
+                </ul>
+                <div class="solution-final">Ответ: 12.5 лет</div>
+            </div>
+            
+            <div id="solution10" class="solution-item">
+                <div class="solution-header">Задача 10. Рост в 1.5 раза</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV/PV = 1.5, i = 15% = 0.15</li>
+                    <li>1.5 = 1 + 0.15 × n</li>
+                    <li>0.15n = 0.5</li>
+                    <li>n = 3.333 года = 3 года 4 месяца</li>
+                </ul>
+                <div class="solution-final">Ответ: 3.33 года</div>
+            </div>
+            
+            <div id="solution11" class="solution-item">
+                <div class="solution-header">Задача 11. Различные периоды капитализации</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 5000 руб, i = 2% = 0.02, период 01.09.16 - 01.03.17 (181 день)</li>
+                    <li>1) Капитализация в конце года: FV = 5000 × (1 + 0.02 × 181/365) = 5049.59 руб</li>
+                    <li>2) Ежеквартально: n = 181/365 = 0.49589 года, m=4</li>
+                    <li>FV = 5000 × (1 + 0.02/4)^(0.49589×4) = 5049.65 руб</li>
+                    <li>3) Ежедневно: FV = 5000 × (1 + 0.02/365)^(181) = 5049.68 руб</li>
+                </ul>
+                <div class="solution-final">Ответ: ≈5050 руб (незначительная разница)</div>
+            </div>
+            
+            <div id="solution12" class="solution-item">
+                <div class="solution-header">Задача 12. Срочный вклад</div>
+                <ul class="solution-steps">
+                    <li>Дано: 5 февраля + 30 дней = 7 марта (дата окончания)</li>
+                    <li>Сумма на 7 марта: 20000 × (1 + 0.10 × 30/365) = 20164.38 руб</li>
+                    <li>С 7 марта по 1 июня: 86 дней под 2%</li>
+                    <li>Сумма на 1 июня: 20164.38 × (1 + 0.02 × 86/365) = 20259.42 руб</li>
+                </ul>
+                <div class="solution-final">Ответ: 7 марта, 20164 руб, на 1 июня - 20259 руб</div>
+            </div>
+            
+            <div id="solution13" class="solution-item">
+                <div class="solution-header">Задача 13. Сложные проценты</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 100 млн, i = 15% = 0.15, n = 3 года</li>
+                    <li>FV = PV × (1 + i)^n = 100 × 1.15^3</li>
+                    <li>1.15^2 = 1.3225</li>
+                    <li>1.15^3 = 1.520875</li>
+                    <li>FV = 152.0875 млн руб.</li>
+                </ul>
+                <div class="solution-final">Ответ: 152.0875 млн рублей</div>
+            </div>
+            
+            <div id="solution14" class="solution-item">
+                <div class="solution-header">Задача 14. Переменные ставки</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 200 руб</li>
+                    <li>Вариант 1 (постоянная 12%): FV = 200 × 1.12^3 = 200 × 1.404928 = 280.99 руб</li>
+                    <li>Вариант 2 (переменные): FV = 200 × 1.12 × 1.14 × 1.15</li>
+                    <li>= 200 × 1.12 = 224</li>
+                    <li>224 × 1.14 = 255.36</li>
+                    <li>255.36 × 1.15 = 293.664 руб</li>
+                </ul>
+                <div class="solution-final">Ответ: 280.99 руб и 293.66 руб</div>
+            </div>
+            
+            <div id="solution15" class="solution-item">
+                <div class="solution-header">Задача 15. Поквартальное начисление</div>
+                <ul class="solution-steps">
+                    <li>Дано: PV = 400 млн, i = 15% = 0.15, n = 2 года, m = 4</li>
+                    <li>FV = PV × (1 + i/m)^(n×m) = 400 × (1 + 0.15/4)^(8)</li>
+                    <li>= 400 × (1.0375)^8</li>
+                    <li>1.0375^2 = 1.0764</li>
+                    <li>1.0375^4 = 1.1597</li>
+                    <li>1.0375^8 = 1.3449</li>
+                    <li>FV = 400 × 1.3449 = 537.96 млн</li>
+                </ul>
+                <div class="solution-final">Ответ: 537.96 млн рублей</div>
+            </div>
+            
+            <div id="solution16" class="solution-item">
+                <div class="solution-header">Задача 16. Рост в 3 раза (сложные %)</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV/PV = 3, i = 10% = 0.1</li>
+                    <li>(1 + i)^n = 3</li>
+                    <li>1.1^n = 3</li>
+                    <li>n = ln(3) / ln(1.1)</li>
+                    <li>ln(3) = 1.098612</li>
+                    <li>ln(1.1) = 0.09531</li>
+                    <li>n = 11.53 года</li>
+                </ul>
+                <div class="solution-final">Ответ: 11.53 года</div>
+            </div>
+            
+            <div id="solution17" class="solution-item">
+                <div class="solution-header">Задача 17. Рост в 6 раз за 3 года</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV/PV = 6, n = 3 года</li>
+                    <li>(1 + i)^3 = 6</li>
+                    <li>1 + i = 6^(1/3) = ∛6</li>
+                    <li>∛6 ≈ 1.817</li>
+                    <li>i = 0.817 = 81.7%</li>
+                </ul>
+                <div class="solution-final">Ответ: 81.7% годовых</div>
+            </div>
+            
+            <div id="solution18" class="solution-item">
+                <div class="solution-header">Задача 18. Нахождение сложной ставки</div>
+                <ul class="solution-steps">
+                    <li>Дано: FV = 800, PV = 800 - 250 = 550, n = 5 лет</li>
+                    <li>(1 + i)^5 = 800/550 = 1.454545</li>
+                    <li>1 + i = 1.454545^(1/5)</li>
+                    <li>= 1.454545^0.2</li>
+                    <li>≈ 1.0778</li>
+                    <li>i = 0.0778 = 7.78%</li>
+                </ul>
+                <div class="solution-final">Ответ: 7.78% годовых</div>
+            </div>
+            
+            <div id="solution19" class="solution-item">
+                <div class="solution-header">Задача 19. Множитель наращения</div>
+                <ul class="solution-steps">
+                    <li>Дано: 2 года под 10%, затем 3 года под 12%</li>
+                    <li>Множитель = (1 + 0.1)^2 × (1 + 0.12)^3</li>
+                    <li>= 1.1^2 × 1.12^3</li>
+                    <li>1.1^2 = 1.21</li>
+                    <li>1.12^2 = 1.2544</li>
+                    <li>1.12^3 = 1.404928</li>
+                    <li>Множитель = 1.21 × 1.404928 = 1.69996</li>
+                </ul>
+                <div class="solution-final">Ответ: 1.70 (множитель наращения)</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Домашнее задание по инвестициям | Ярослав Каминский ФБ-31 | Семинар 1: Временная стоимость денег
+        </div>
+    </div>
+
+    <script>
+        function updateLabels() {
+            const calcType = document.getElementById('calcType').value;
+            const amountLabel = document.getElementById('amountLabel');
+            
+            if (calcType === 'pv') {
+                amountLabel.innerHTML = 'Будущая сумма (FV):';
+            } else {
+                amountLabel.innerHTML = 'Начальная сумма (PV):';
+            }
+            
+            const interestType = document.getElementById('interestType').value;
+            const periodsGroup = document.getElementById('periodsGroup');
+            
+            if (interestType === 'compound') {
+                periodsGroup.style.display = 'block';
+            } else {
+                periodsGroup.style.display = 'none';
+            }
+        }
+        
+        function calculate() {
+            const calcType = document.getElementById('calcType').value;
+            const interestType = document.getElementById('interestType').value;
+            let amount = parseFloat(document.getElementById('amount').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            let time = parseFloat(document.getElementById('time').value);
+            const timeUnit = document.getElementById('timeUnit').value;
+            const periods = parseInt(document.getElementById('periods').value) || 1;
+            
+            // Конвертация времени в годы
+            if (timeUnit === 'months') {
+                time = time / 12;
+            } else if (timeUnit === 'days') {
+                time = time / 365;
+            }
+            
+            let result = 0;
+            let formula = '';
+            let calculationDetails = '';
+            
+            if (calcType === 'fv') {
+                if (interestType === 'simple') {
+                    result = amount * (1 + rate * time);
+                    formula = `FV = PV × (1 + r × n)`;
+                    calculationDetails = `${amount} × (1 + ${rate} × ${time.toFixed(4)}) = ${amount} × ${(1 + rate * time).toFixed(4)}`;
+                } else {
+                    result = amount * Math.pow(1 + rate/periods, time * periods);
+                    formula = `FV = PV × (1 + r/m)^(n×m)`;
+                    calculationDetails = `${amount} × (1 + ${rate}/${periods})^(${time.toFixed(2)}×${periods})`;
+                }
+            } else {
+                if (interestType === 'simple') {
+                    result = amount / (1 + rate * time);
+                    formula = `PV = FV / (1 + r × n)`;
+                    calculationDetails = `${amount} / (1 + ${rate} × ${time.toFixed(4)}) = ${amount} / ${(1 + rate * time).toFixed(4)}`;
+                } else {
+                    result = amount / Math.pow(1 + rate/periods, time * periods);
+                    formula = `PV = FV / (1 + r/m)^(n×m)`;
+                    calculationDetails = `${amount} / (1 + ${rate}/${periods})^(${time.toFixed(2)}×${periods})`;
+                }
+            }
+            
+            document.getElementById('result').innerHTML = result.toFixed(2) + ' ₽';
+            
+            document.getElementById('formula').innerHTML = 
+                `<strong>Формула:</strong> ${formula}<br>` +
+                `<strong>Расчет:</strong> ${calculationDetails}<br>` +
+                `<strong>Результат:</strong> ${result.toFixed(2)} ₽`;
+        }
+        
+        function showCategory(category) {
+            const simpleCat = document.getElementById('simple-category');
+            const compoundCat = document.getElementById('compound-category');
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                simpleCat.style.display = 'block';
+                compoundCat.style.display = 'block';
+            } else if (category === 'simple') {
+                simpleCat.style.display = 'block';
+                compoundCat.style.display = 'none';
+            } else {
+                simpleCat.style.display = 'none';
+                compoundCat.style.display = 'block';
+            }
+        }
+        
+        function loadProblem(num) {
+            // Скрываем все решения
+            for (let i = 1; i <= 19; i++) {
+                const sol = document.getElementById('solution' + i);
+                if (sol) sol.classList.remove('active');
+            }
+            
+            // Показываем выбранное решение
+            const solution = document.getElementById('solution' + num);
+            if (solution) solution.classList.add('active');
+            
+            document.getElementById('currentProblem').textContent = num;
+            
+            // Загружаем данные в калькулятор
+            const problems = {
+                1: { type: 'fv', interest: 'simple', amount: 100, rate: 30, time: 4, unit: 'months' },
+                2: { type: 'fv', interest: 'simple', amount: 500, rate: 10, time: 3, unit: 'years' },
+                3: { type: 'fv', interest: 'simple', amount: 20, rate: 15, time: 113, unit: 'days' },
+                4: { type: 'pv', interest: 'simple', amount: 5, rate: 12, time: 60, unit: 'days' },
+                5: { type: 'fv', interest: 'simple', amount: 10000, rate: 2, time: 181, unit: 'days' },
+                6: { type: 'fv', interest: 'simple', amount: 10000, rate: 20, time: 3, unit: 'years' },
+                7: { type: 'fv', interest: 'simple', amount: 350, rate: 8.57, time: 5, unit: 'years' },
+                8: { type: 'fv', interest: 'simple', amount: 200, rate: 112.5, time: 80, unit: 'days' },
+                9: { type: 'fv', interest: 'simple', amount: 1, rate: 40, time: 12.5, unit: 'years' },
+                10: { type: 'fv', interest: 'simple', amount: 1, rate: 15, time: 3.33, unit: 'years' },
+                11: { type: 'fv', interest: 'simple', amount: 5000, rate: 2, time: 181, unit: 'days' },
+                12: { type: 'fv', interest: 'simple', amount: 20000, rate: 10, time: 30, unit: 'days' },
+                13: { type: 'fv', interest: 'compound', amount: 100, rate: 15, time: 3, unit: 'years', periods: 1 },
+                14: { type: 'fv', interest: 'compound', amount: 200, rate: 12, time: 3, unit: 'years', periods: 1 },
+                15: { type: 'fv', interest: 'compound', amount: 400, rate: 15, time: 2, unit: 'years', periods: 4 },
+                16: { type: 'fv', interest: 'compound', amount: 1, rate: 10, time: 11.53, unit: 'years', periods: 1 },
+                17: { type: 'fv', interest: 'compound', amount: 1, rate: 81.7, time: 3, unit: 'years', periods: 1 },
+                18: { type: 'fv', interest: 'compound', amount: 550, rate: 7.78, time: 5, unit: 'years', periods: 1 },
+                19: { type: 'fv', interest: 'compound', amount: 1, rate: 10, time: 2, unit: 'years', periods: 1 }
+            };
+            
+            const p = problems[num];
+            if (p) {
+                document.getElementById('calcType').value = p.type;
+                document.getElementById('interestType').value = p.interest;
+                document.getElementById('amount').value = p.amount;
+                document.getElementById('rate').value = p.rate;
+                document.getElementById('time').value = p.time;
+                document.getElementById('timeUnit').value = p.unit;
+                if (p.periods) {
+                    document.getElementById('periods').value = p.periods;
+                }
+                updateLabels();
+                calculate();
+            }
+        }
+        
+        // Инициализация
+        document.getElementById('calcType').addEventListener('change', updateLabels);
+        document.getElementById('interestType').addEventListener('change', updateLabels);
+        updateLabels();
+        calculate();
+    </script>
+</body>
+</html>
